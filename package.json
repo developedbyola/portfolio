@@ -1,0 +1,15 @@
+{
+  "name": "portfolio",
+  "module": "index.ts",
+  "type": "module",
+  "workspaces": [
+    "apps/*"
+  ],
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/node": "^24.0.4"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}

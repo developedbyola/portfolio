@@ -1,0 +1,27 @@
+export const Typography = {
+  fontSize: {
+    '10': '1.0rem',
+    '12': '1.2rem',
+    '13': '1.3rem',
+    '14': '1.4rem',
+    '16': '1.6rem',
+    '18': 'clamp(1.6rem, 1.5vw + 0.5rem, 1.8rem)',
+    '20': 'clamp(1.8rem, 1.6vw + 0.5rem, 2.0rem)',
+    '24': 'clamp(2.0rem, 2.0vw + 0.5rem, 2.4rem)',
+    '32': 'clamp(2.6rem, 2.6vw + 0.5rem, 3.2rem)',
+    '36': 'clamp(3.0rem, 3.0vw + 0.5rem, 3.6rem)',
+    '40': 'clamp(3.2rem, 3.2vw + 0.5rem, 4.0rem)',
+    '48': 'clamp(3.8rem, 3.8vw + 0.5rem, 4.8rem)',
+    '56': 'clamp(4.0rem, 4.4vw + 0.5rem, 5.6rem)',
+    '64': 'clamp(4.8rem, 5.0vw + 0.5rem, 6.4rem)',
+    '80': 'clamp(4.8rem, 6.0vw + 0.5rem, 8.0rem)',
+  },
+  lineHeight: {
+    xs: 0.8,
+    sm: 1.1,
+    lg: 1.6,
+    xl: 1.8,
+    base: 1.4,
+  },
+  letterSpacing: {},
+};
