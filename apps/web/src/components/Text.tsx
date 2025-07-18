@@ -17,6 +17,7 @@ type TextProps = Omit<
 
 export const Text = React.forwardRef<TextRef, TextProps>((props, ref) => {
   const {
+    className,
     fontSize = '16',
     lineHeight = 'base',
     color = 'gray.900',
@@ -27,6 +28,7 @@ export const Text = React.forwardRef<TextRef, TextProps>((props, ref) => {
     <ChakraText
       ref={ref}
       color={color}
+      className={`text ${className}`}
       fontSize={Typography.fontSize[fontSize]}
       lineHeight={Typography.lineHeight[lineHeight]}
       {...restProps}
