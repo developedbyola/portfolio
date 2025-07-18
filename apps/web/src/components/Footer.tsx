@@ -43,13 +43,12 @@ const Tab = ({ index, tab }: { index: number; tab: (typeof tabs)[number] }) => {
           href={tab.href}
           target={tab.href.startsWith('http') ? '_blank' : '_self'}
           className={'project_card_btn'}
-          width={'36px'}
+          width={'40px'}
           height={'44px'}
         >
           <Button
             unstyled
             rounded='full'
-            fontSize={'48'}
             width={'full'}
             height={'full'}
             display='inline-flex'
@@ -117,7 +116,7 @@ const Footer = () => {
     gsap.to('.project_card_btn', {
       duration: 0.25,
       ease: 'power1.inOut',
-      width: isHovered ? '44px' : '36px',
+      width: isHovered ? '48px' : '40px',
     });
   }, [isHovered]);
 
