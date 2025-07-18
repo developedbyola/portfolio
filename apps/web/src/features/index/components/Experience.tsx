@@ -7,8 +7,8 @@ const Experiences = [
     duration: '20 months',
     imgSrc: '/assets/images/teckaa.png',
     timeRange: 'Feb 2023 - Mar 2025',
-    title: 'Teckaa resources limited',
-    subTitle: 'Full-stack Software Engineer',
+    title: 'Teckaa',
+    subTitle: 'Software Engineer',
   },
   {
     duration: '4 months',
@@ -22,7 +22,7 @@ const Experiences = [
     duration: '4 months',
     timeRange: 'Mar 2024 - May 2024',
     imgSrc: '/assets/images/excellium.png',
-    subTitle: 'WordPress website designer',
+    subTitle: 'Website designer',
   },
 ];
 

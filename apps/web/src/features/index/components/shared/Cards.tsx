@@ -84,7 +84,7 @@ export const TimeRangeCard = ({
           {subTitle?.trim()}
         </Text>
       </Box>
-      <Box width={200}>
+      <Box>
         <Text
           as={'strong'}
           width='full'

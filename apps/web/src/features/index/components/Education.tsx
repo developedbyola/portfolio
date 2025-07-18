@@ -7,21 +7,23 @@ const Educations = [
     duration: '4 years',
     imgSrc: '/assets/images/funaab.png',
     timeRange: '2021 - 2025',
-    title: 'Federal University of Agriculture',
+    title: 'FUNNAB',
     subTitle: 'Bsc Computer Science',
   },
   {
     duration: '3 years',
     timeRange: '2016 - 2019',
     subTitle: 'Secondary education',
-    imgSrc: '/assets/images/nobody.jpg',
+    imgSrc:
+      'https://images.pexels.com/photos/2310713/pexels-photo-2310713.jpeg',
     title: 'Excellent achievers',
   },
   {
     duration: '4 years',
     timeRange: '2012 - 2016',
-    title: 'Beulahland primary school',
-    imgSrc: '/assets/images/nobody.jpg',
+    title: 'Beulahland school',
+    imgSrc:
+      'https://images.pexels.com/photos/2310713/pexels-photo-2310713.jpeg/',
     subTitle: 'Primary education',
   },
 ];
