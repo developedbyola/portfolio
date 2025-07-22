@@ -43,8 +43,8 @@ const BigButton = ({ placeIcon, onClick, disabled }: BigButtonProps) => {
   return (
     <button
       ref={btnRef}
-      disabled={disabled}
-      onClick={() => !isAnimating && onClick?.()}
+      disabled={disabled || isAnimating}
+      onClick={() => onClick?.()}
       className={clsx(
         'h-[56px] rounded-full aspect-square flex items-center justify-center cursor-pointer transition-all duration-300 ease-in-out',
         backgroundColor.base,
@@ -65,8 +65,7 @@ type SmallButtonProps = {
   onClick?: () => void;
 };
 const SmallButton = ({ onClick, index }: SmallButtonProps) => {
-  const { backgroundColor, activeIndex, isAnimating, setIsAnimating } =
-    useNavigator();
+  const { backgroundColor, activeIndex, setIsAnimating } = useNavigator();
   const btnRef = React.useRef<HTMLButtonElement>(null!);
   const innerRef = React.useRef<HTMLDivElement>(null!);
 
@@ -97,9 +96,7 @@ const SmallButton = ({ onClick, index }: SmallButtonProps) => {
   return (
     <button
       ref={btnRef}
-      onClick={() => {
-        !isAnimating && onClick?.(); // Add click animation to all buttons
-      }}
+      onClick={() => onClick?.()}
       className={clsx(
         'h-[14px] p-0.5 rounded-full transition-colors duration-300 ease-in-out cursor-pointer small-button',
         backgroundColor.subtle
