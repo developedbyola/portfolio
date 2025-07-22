@@ -36,11 +36,27 @@ type BigButtonProps = {
 const BigButton = ({ placeIcon, onClick, disabled }: BigButtonProps) => {
   const Icon = placeIcon === 'left' ? ChevronLeft : ChevronRight;
   const { backgroundColor } = useNavigator();
+  const btnRef = React.useRef<HTMLButtonElement>(null!);
 
   return (
     <button
+      ref={btnRef}
       disabled={disabled}
       onClick={() => onClick?.()}
+      onMouseOver={() => {
+        gsap.to(btnRef.current, {
+          scale: 1.1,
+          duration: 0.1,
+          ease: 'power1.inOut',
+        });
+      }}
+      onMouseLeave={() => {
+        gsap.to(btnRef.current, {
+          scale: 1.1,
+          duration: 0.1,
+          ease: 'power1.inOut',
+        });
+      }}
       className={clsx(
         'h-[56px] rounded-full aspect-square flex items-center justify-center cursor-pointer transition-all duration-300 ease-in-out',
         backgroundColor.base,
@@ -151,12 +167,12 @@ const App = () => {
 
   const onNext = () => {
     if (activeIndex >= backgroundColors.length) return;
-    setActiveIndex((prev) => prev + 1);
+    setActiveIndex(activeIndex + 1);
   };
 
   const onPrevious = () => {
     if (activeIndex <= 0) return;
-    setActiveIndex((prev) => prev - 1);
+    setActiveIndex(activeIndex - 1);
   };
 
   return (
