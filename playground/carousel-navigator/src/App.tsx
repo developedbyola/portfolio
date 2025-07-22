@@ -151,14 +151,16 @@ const App = () => {
   const backgroundColor = backgroundColors[activeIndex];
 
   const onNext = () => {
-    setIsAnimating(true);
+    if (isAnimating) return;
     if (activeIndex >= backgroundColors.length) return;
+    setIsAnimating(true);
     setActiveIndex(activeIndex + 1);
   };
 
   const onPrevious = () => {
-    setIsAnimating(true);
+    if (isAnimating) return;
     if (activeIndex <= 0) return;
+    setIsAnimating(true);
     setActiveIndex(activeIndex - 1);
   };
 
