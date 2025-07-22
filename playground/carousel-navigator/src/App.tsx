@@ -1,11 +1,13 @@
 import clsx from 'clsx';
 import React from 'react';
+import gsap from 'gsap';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
 
 type NavigatorProps = {
   activeIndex: number;
+  isAnimating: boolean;
+  setIsAnimating: React.Dispatch<React.SetStateAction<boolean>>;
   backgroundColor: {
     soft: string;
     base: string;
@@ -85,7 +87,8 @@ type SmallButtonProps = {
   onClick?: () => void;
 };
 const SmallButton = ({ onClick, index }: SmallButtonProps) => {
-  const { backgroundColor, activeIndex } = useNavigator();
+  const { backgroundColor, activeIndex, isAnimating, setIsAnimating } =
+    useNavigator();
   const btnRef = React.useRef<HTMLButtonElement>(null!);
   const innerRef = React.useRef<HTMLDivElement>(null!);
 
@@ -96,12 +99,18 @@ const SmallButton = ({ onClick, index }: SmallButtonProps) => {
       gsap.to(btnRef.current, {
         width: '42px',
         duration: 0.8,
+        onComplete: () => {
+          setIsAnimating(false);
+        },
         ease: 'elastic.out(1.2, 0.4)',
       });
     } else {
       gsap.to(btnRef.current, {
         width: '14px',
         duration: 0.3,
+        onComplete: () => {
+          setIsAnimating(false);
+        },
         ease: 'power2.out',
       });
     }
@@ -111,15 +120,8 @@ const SmallButton = ({ onClick, index }: SmallButtonProps) => {
     <button
       ref={btnRef}
       onClick={() => {
-        onClick?.();
-        // Add click animation to all buttons
-        gsap.to(btnRef.current, {
-          y: -5,
-          duration: 0.1,
-          yoyo: true,
-          repeat: 1,
-          ease: 'power1.inOut',
-        });
+        if (isAnimating) return;
+        onClick?.(); // Add click animation to all buttons
       }}
       className={clsx(
         'h-[14px] p-0.5 rounded-full transition-colors duration-300 ease-in-out cursor-pointer small-button',
@@ -170,15 +172,18 @@ const backgroundColors = [
 
 const App = () => {
   const [activeIndex, setActiveIndex] = React.useState(0);
+  const [isAnimating, setIsAnimating] = React.useState(false);
 
   const backgroundColor = backgroundColors[activeIndex];
 
   const onNext = () => {
+    setIsAnimating(true);
     if (activeIndex >= backgroundColors.length) return;
     setActiveIndex(activeIndex + 1);
   };
 
   const onPrevious = () => {
+    setIsAnimating(true);
     if (activeIndex <= 0) return;
     setActiveIndex(activeIndex - 1);
   };
@@ -187,6 +192,8 @@ const App = () => {
     <navigatorContext.Provider
       value={{
         activeIndex,
+        isAnimating,
+        setIsAnimating,
         backgroundColor,
       }}
     >
