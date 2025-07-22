@@ -47,12 +47,12 @@ const BigButton = ({ placeIcon, onClick, disabled }: BigButtonProps) => {
         gsap.to(btnRef.current, {
           scale: 1.1,
           duration: 0.1,
-          ease: 'power1.inOut',
+          ease: 'elastic.out(1.2, 0.4)',
         });
       }}
       onMouseLeave={() => {
         gsap.to(btnRef.current, {
-          scale: 1.1,
+          scale: 1,
           duration: 0.1,
           ease: 'power1.inOut',
         });
