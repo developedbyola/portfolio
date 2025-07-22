@@ -120,8 +120,7 @@ const SmallButton = ({ onClick, index }: SmallButtonProps) => {
     <button
       ref={btnRef}
       onClick={() => {
-        if (isAnimating) return;
-        onClick?.(); // Add click animation to all buttons
+        !isAnimating && onClick?.(); // Add click animation to all buttons
       }}
       className={clsx(
         'h-[14px] p-0.5 rounded-full transition-colors duration-300 ease-in-out cursor-pointer small-button',
