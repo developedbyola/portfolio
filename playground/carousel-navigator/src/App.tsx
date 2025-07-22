@@ -6,8 +6,6 @@ import { useGSAP } from '@gsap/react';
 
 type NavigatorProps = {
   activeIndex: number;
-  isAnimating: boolean;
-  setIsAnimating: React.Dispatch<React.SetStateAction<boolean>>;
   backgroundColor: {
     soft: string;
     base: string;
@@ -37,14 +35,36 @@ type BigButtonProps = {
 
 const BigButton = ({ placeIcon, onClick, disabled }: BigButtonProps) => {
   const Icon = placeIcon === 'left' ? ChevronLeft : ChevronRight;
-  const { backgroundColor, isAnimating } = useNavigator();
+  const { backgroundColor } = useNavigator();
   const btnRef = React.useRef<HTMLButtonElement>(null!);
 
   return (
     <button
       ref={btnRef}
-      disabled={disabled || isAnimating}
+      disabled={disabled}
       onClick={() => onClick?.()}
+      onMouseOver={() => {
+        gsap.fromTo(
+          btnRef.current,
+          {
+            x: 0,
+          },
+          {
+            x: 5,
+            yoyo: true,
+            repeat: -1,
+            duration: 0.1,
+            ease: 'power1.inOut',
+          }
+        );
+      }}
+      onMouseLeave={() => {
+        gsap.to(btnRef.current, {
+          x: 0,
+          duration: 0.1,
+          ease: 'power1.inOut',
+        });
+      }}
       className={clsx(
         'h-[56px] rounded-full aspect-square flex items-center justify-center cursor-pointer transition-all duration-300 ease-in-out',
         backgroundColor.base,
@@ -65,7 +85,7 @@ type SmallButtonProps = {
   onClick?: () => void;
 };
 const SmallButton = ({ onClick, index }: SmallButtonProps) => {
-  const { backgroundColor, activeIndex, setIsAnimating } = useNavigator();
+  const { backgroundColor, activeIndex } = useNavigator();
   const btnRef = React.useRef<HTMLButtonElement>(null!);
   const innerRef = React.useRef<HTMLDivElement>(null!);
 
@@ -76,18 +96,12 @@ const SmallButton = ({ onClick, index }: SmallButtonProps) => {
       gsap.to(btnRef.current, {
         width: '42px',
         duration: 0.8,
-        onComplete: () => {
-          setIsAnimating(false);
-        },
         ease: 'elastic.out(1.2, 0.4)',
       });
     } else {
       gsap.to(btnRef.current, {
         width: '14px',
         duration: 0.3,
-        onComplete: () => {
-          setIsAnimating(false);
-        },
         ease: 'power2.out',
       });
     }
@@ -96,7 +110,9 @@ const SmallButton = ({ onClick, index }: SmallButtonProps) => {
   return (
     <button
       ref={btnRef}
-      onClick={() => onClick?.()}
+      onClick={() => {
+        onClick?.();
+      }}
       className={clsx(
         'h-[14px] p-0.5 rounded-full transition-colors duration-300 ease-in-out cursor-pointer small-button',
         backgroundColor.subtle
@@ -146,21 +162,16 @@ const backgroundColors = [
 
 const App = () => {
   const [activeIndex, setActiveIndex] = React.useState(0);
-  const [isAnimating, setIsAnimating] = React.useState(false);
 
   const backgroundColor = backgroundColors[activeIndex];
 
   const onNext = () => {
-    if (isAnimating) return;
     if (activeIndex >= backgroundColors.length) return;
-    setIsAnimating(true);
     setActiveIndex(activeIndex + 1);
   };
 
   const onPrevious = () => {
-    if (isAnimating) return;
     if (activeIndex <= 0) return;
-    setIsAnimating(true);
     setActiveIndex(activeIndex - 1);
   };
 
@@ -168,8 +179,6 @@ const App = () => {
     <navigatorContext.Provider
       value={{
         activeIndex,
-        isAnimating,
-        setIsAnimating,
         backgroundColor,
       }}
     >
