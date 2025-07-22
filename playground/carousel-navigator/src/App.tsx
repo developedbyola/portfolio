@@ -44,15 +44,23 @@ const BigButton = ({ placeIcon, onClick, disabled }: BigButtonProps) => {
       disabled={disabled}
       onClick={() => onClick?.()}
       onMouseOver={() => {
-        gsap.to(btnRef.current, {
-          scale: 1.1,
-          duration: 0.1,
-          ease: 'elastic.out(1.2, 0.4)',
-        });
+        gsap.fromTo(
+          btnRef.current,
+          {
+            x: 0,
+          },
+          {
+            x: 5,
+            yoyo: true,
+            repeat: -1,
+            duration: 0.1,
+            ease: 'power1.inOut',
+          }
+        );
       }}
       onMouseLeave={() => {
         gsap.to(btnRef.current, {
-          scale: 1,
+          x: 0,
           duration: 0.1,
           ease: 'power1.inOut',
         });
