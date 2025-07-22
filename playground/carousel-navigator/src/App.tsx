@@ -77,7 +77,7 @@ const SmallButton = ({ onClick, index }: SmallButtonProps) => {
     } else {
       gsap.to(btnRef.current, {
         width: '14px',
-        duration: 0.4,
+        duration: 0.3,
         ease: 'power2.out',
       });
     }
