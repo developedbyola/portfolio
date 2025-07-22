@@ -43,28 +43,6 @@ const BigButton = ({ placeIcon, onClick, disabled }: BigButtonProps) => {
       ref={btnRef}
       disabled={disabled}
       onClick={() => onClick?.()}
-      onMouseOver={() => {
-        gsap.fromTo(
-          btnRef.current,
-          {
-            x: 0,
-          },
-          {
-            x: 5,
-            yoyo: true,
-            repeat: -1,
-            duration: 0.1,
-            ease: 'power1.inOut',
-          }
-        );
-      }}
-      onMouseLeave={() => {
-        gsap.to(btnRef.current, {
-          x: 0,
-          duration: 0.1,
-          ease: 'power1.inOut',
-        });
-      }}
       className={clsx(
         'h-[56px] rounded-full aspect-square flex items-center justify-center cursor-pointer transition-all duration-300 ease-in-out',
         backgroundColor.base,
@@ -90,6 +68,12 @@ const SmallButton = ({ onClick, index }: SmallButtonProps) => {
   const innerRef = React.useRef<HTMLDivElement>(null!);
 
   const isActive = index === activeIndex;
+
+  useGSAP(() => {
+    gsap.set(btnRef.current, {
+      width: '14px',
+    });
+  }, []);
 
   useGSAP(() => {
     if (isActive) {
