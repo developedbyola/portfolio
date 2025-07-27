@@ -139,7 +139,7 @@ const backgroundColors = [
     soft: 'bg-sky-100',
     base: 'bg-sky-600',
     subtle: 'bg-sky-400',
-    invert: 'bg-white',
+    invert: 'bg-white', 
     inactive: 'bg-sky-200',
   },
 ];
