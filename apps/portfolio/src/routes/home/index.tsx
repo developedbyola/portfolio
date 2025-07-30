@@ -2,7 +2,7 @@ import { Box, Heading } from '@chakra-ui/react';
 
 const HomeRoute = () => {
   return (
-    <Box>
+    <Box style={{ fontFamily: 'Geist, sans-serif' }}>
       <Heading>Hello world</Heading>
     </Box>
   );
