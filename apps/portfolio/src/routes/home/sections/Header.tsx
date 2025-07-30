@@ -1,13 +1,17 @@
 import dayjs from 'dayjs';
+import { useTimer } from '../../../hooks/useTimer';
 import { Box, Container, Flex, Text } from '@chakra-ui/react';
 
 export const Header = () => {
+  const { time } = useTimer();
+
   return (
     <Box>
       <Container maxWidth={640}>
         <Flex
           height={20}
           alignItems={'center'}
+          justifyContent={'space-between'}
         >
           <Text
             fontSize={13}
@@ -21,7 +25,7 @@ export const Header = () => {
             color='gray.600'
             fontFamily={'Geist Mono'}
           >
-            {dayjs().format('HH:mm:ss')}
+            {time}
           </Text>
         </Flex>
       </Container>
