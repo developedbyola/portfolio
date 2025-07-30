@@ -1,13 +1,10 @@
-import { Box, Heading } from '@chakra-ui/react';
+import { Box } from '@chakra-ui/react';
+import { Header } from './sections/Header';
 
 const HomeRoute = () => {
   return (
     <Box>
-      <Heading style={{ fontFamily: 'Geist, sans-serif' }}>
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam, fugit
-        facere aspernatur officia eius magni explicabo deleniti et! Quis magnam
-        quas non in omnis eveniet deserunt sit incidunt officia accusamus.
-      </Heading>
+      <Header />
     </Box>
   );
 };
