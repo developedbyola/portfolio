@@ -1,9 +1,11 @@
 import RootLayout from './layouts/root';
-import { ChakraProvider } from '@chakra-ui/react';
+import { ChakraProvider, createSystem, defaultConfig } from '@chakra-ui/react';
+
+const chakraUISystem = createSystem({ ...defaultConfig }, {});
 
 const App = () => {
   return (
-    <ChakraProvider>
+    <ChakraProvider value={chakraUISystem}>
       <RootLayout />
     </ChakraProvider>
   );

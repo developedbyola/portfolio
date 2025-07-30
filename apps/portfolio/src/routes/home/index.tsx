@@ -1,5 +1,11 @@
+import { Box, Heading } from '@chakra-ui/react';
+
 const HomeRoute = () => {
-  return <div>HomeRoute</div>;
+  return (
+    <Box>
+      <Heading>Hello world</Heading>
+    </Box>
+  );
 };
 
 export default HomeRoute;
