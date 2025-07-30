@@ -1,7 +1,7 @@
-import React from 'react';
+import RootLayout from './layouts/root';
 
 const App = () => {
-  return <div>App</div>;
+  return <RootLayout />;
 };
 
 export default App;

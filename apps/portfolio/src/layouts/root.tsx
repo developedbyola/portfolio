@@ -1,7 +1,17 @@
-import React from 'react';
+import HomeRoute from '../routes/home';
+import { BrowserRouter as Router, Routes, Route } from 'react-router';
 
 const RootLayout = () => {
-  return <div>RootLayout</div>;
+  return (
+    <Router>
+      <Routes>
+        <Route
+          path='/'
+          element={<HomeRoute />}
+        />
+      </Routes>
+    </Router>
+  );
 };
 
 export default RootLayout;
