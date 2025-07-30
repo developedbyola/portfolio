@@ -3,7 +3,7 @@ import { useTimer } from '../../../hooks/useTimer';
 import { Box, Container, Flex, Text } from '@chakra-ui/react';
 
 export const Header = () => {
-  const { time } = useTimer();
+  const { time, zone } = useTimer();
 
   return (
     <Box>
@@ -25,7 +25,7 @@ export const Header = () => {
             color='gray.600'
             fontFamily={'Geist Mono'}
           >
-            {time}
+            {time} {zone}
           </Text>
         </Flex>
       </Container>

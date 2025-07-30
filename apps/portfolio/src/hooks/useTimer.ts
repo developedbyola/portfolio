@@ -1,5 +1,10 @@
 import dayjs from 'dayjs';
 import React from 'react';
+import timezone from 'dayjs/plugin/timezone';
+import utc from 'dayjs/plugin/utc';
+
+dayjs.extend(timezone);
+dayjs.extend(utc);
 
 type UseTimerProps = {
   interval?: number;
@@ -20,5 +25,7 @@ export const useTimer = (props?: UseTimerProps) => {
     return () => clearInterval(timer);
   }, [interval]);
 
-  return { time };
+  const zone = dayjs.tz.guess();
+
+  return { time, zone };
 };
