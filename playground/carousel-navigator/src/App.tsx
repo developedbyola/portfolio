@@ -1,8 +1,8 @@
 import clsx from 'clsx';
-import React from 'react';
 import gsap from 'gsap';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import React from 'react';
 import { useGSAP } from '@gsap/react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 type NavigatorProps = {
   activeIndex: number;
