@@ -1,11 +1,29 @@
-import { Box } from '@chakra-ui/react';
-import { Header } from './sections/Header';
+import React from 'react';
+import {
+  Hero,
+  Header,
+  Experience,
+  Testimonials,
+  Work,
+  Stack,
+  Contact,
+  Footer,
+  Email,
+} from './sections';
 
 const HomeRoute = () => {
   return (
-    <Box>
+    <React.Fragment>
       <Header />
-    </Box>
+      <Hero />
+      <Work />
+      <Experience />
+      <Testimonials />
+      <Stack />
+      <Contact />
+      <Email />
+      <Footer />
+    </React.Fragment>
   );
 };
 

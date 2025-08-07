@@ -4,19 +4,19 @@ import { useTimer } from '../../../hooks/useTimer';
 import { Box, Container, Flex, HStack, Icon, Text } from '@chakra-ui/react';
 
 export const Header = () => {
-  const { time, zone } = useTimer();
+  const timer = useTimer();
 
   return (
-    <Box py={8}>
+    <Box my={12}>
       <Container maxWidth={640}>
         <Flex
           alignItems={'center'}
           justifyContent={'space-between'}
         >
           <Text
-            fontSize={13}
             color='gray.500'
             fontFamily={'Geist Mono'}
+            fontSize={{ base: 12, md: 13 }}
           >
             OLA. {dayjs().format('YYYY')}
           </Text>
@@ -32,13 +32,21 @@ export const Header = () => {
                 strokeWidth={1.5}
               />
             </Icon>
-            <Text
-              fontSize={13}
-              color='gray.500'
-              fontFamily={'Geist Mono'}
-            >
-              {time} {zone}
-            </Text>
+            <HStack>
+              {Object.keys(timer).map((key) => {
+                return (
+                  <Text
+                    key={key}
+                    color={'gray.500'}
+                    fontFamily={'Geist Mono'}
+                    fontSize={{ base: 12, md: 13 }}
+                    className={key === 'time' ? 'timer' : undefined}
+                  >
+                    {timer[key as keyof typeof timer]}
+                  </Text>
+                );
+              })}
+            </HStack>
           </HStack>
         </Flex>
       </Container>
